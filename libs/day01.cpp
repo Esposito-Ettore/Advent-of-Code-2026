@@ -33,7 +33,10 @@ void day01() {
         counters[n]++;
     }
 
+    // Part 1
     for (unsigned int i = 0; i < MAX; i++) {
+        if (counters[i] == 0) continue;
+
         unsigned int j = 0;
         while (j < TOP && counters[i] <= top_val[j]) j++;
         if (j < TOP) {
@@ -50,5 +53,30 @@ void day01() {
         mul *= top_el[i];
     }
 
-    cout << "The multiplication of the " << TOP << " most common ids is " << mul << "\n\n";
+    cout << "The multiplication of the " << TOP << " most common ids is " << mul << "\n";
+
+    // Part 2
+    std::fill(top_el.begin(), top_el.end(), 0);
+    std::fill(top_val.begin(), top_val.end(), 0);
+
+    for (unsigned int i = 0; i < MAX; i++) {
+        if (counters[i] == 0) continue;
+
+        unsigned int j = 0;
+        while (j < TOP && counters[i] >= top_val[j] && top_val[j] != 0) j++;
+        if (j < TOP) {
+            shift_top(top_el, top_val, j);
+            top_el[j] = i;
+            top_val[j] = counters[i];
+        }
+    }
+
+    mul = 1;
+    for (unsigned int i = 0; i < TOP; i++) {
+        if (top_val[i] == 0)
+            break;
+        mul *= top_el[i];
+    }
+
+    cout << "The multiplication of the " << TOP << " less common ids is " << mul << "\n\n";
 }
