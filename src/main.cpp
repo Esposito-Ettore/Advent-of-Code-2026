@@ -7,6 +7,7 @@ int main() {
     cout << "Advent of Code 2026\n\n";
 
     day01();
+    day02();
 
     return 0;
 }
