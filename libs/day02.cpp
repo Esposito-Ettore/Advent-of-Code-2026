@@ -40,4 +40,34 @@ void day02() {
     }
 
     cout << "The distance traveled by the robot is " << distance << "\n";
+
+    // part 2
+    file.clear();
+    file.seekg(0);
+
+    unsigned int *counters = (unsigned int *)calloc(len, sizeof(unsigned int));
+    while (file >> w)
+        counters[char_map[w]]++;
+
+    distance = 0;
+    unsigned int i = 0;
+    while (i != 0 || counters[0] != 0) {
+        distance += (counters[i] * len);
+
+        unsigned int new_i = (i - 1 + len) % len;
+        while (new_i != 0 && counters[new_i] == 0) new_i = (new_i - 1 + len) % len;
+
+        if (new_i != 0) {
+            distance += distance_matrix[i * len + new_i];
+            counters[new_i]--;
+        }
+
+        counters[i] = 0;
+        i = new_i;
+    }
+
+    cout << "The maximum distance the robot can travel is " << distance << "\n\n";
+
+    free(counters);
+    free(distance_matrix);
 }
