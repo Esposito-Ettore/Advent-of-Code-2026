@@ -5,7 +5,7 @@
 #include <bitset>
 #include <stdexcept>
 
-#define MAX_SIZE 152
+#define MAX_SIZE 144
 
 using namespace std;
 
@@ -16,6 +16,18 @@ unsigned long long count_squares(const vector<bitset<MAX_SIZE>>& grid, const uns
     for (unsigned int l = 1; l < max_l; l++)
         if (grid[x + l][y] && grid[x][y + l] && grid[x + l][y + l])
             counter++;
+
+    return counter;
+}
+
+unsigned long long count_rotated_squares(const vector<bitset<MAX_SIZE>>& grid, const unsigned int n, const unsigned int m, const unsigned int x, const unsigned int y) {
+    unsigned long long counter = 0;
+    const unsigned int max_l = min(n - x, m - y);
+
+    for (unsigned int l = 1; l < max_l; l++)
+        for (unsigned int r = 0; x + l + r < n && (int)(y - r) >= 0; r++)
+            if (grid[x + l][y - r] && grid[x + r][y + l] && grid[x + l + r][y + l - r])
+                counter++;
 
     return counter;
 }
@@ -58,4 +70,13 @@ void day03() {
                 counter += count_squares(grid, n, m, i, j);
     
     cout << "There are " << counter << " squares\n";
+
+    // part 2
+    counter = 0;
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < m - 1; j++)
+            if (grid[i][j])
+                counter += count_rotated_squares(grid, n, m, i, j);
+    
+    cout << "There are " << counter << " squares including rotations\n\n";
 }
