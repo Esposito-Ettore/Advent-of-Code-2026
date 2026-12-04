@@ -49,4 +49,15 @@ void day04() {
         cost += min_pattern(line);
 
     cout << "The minimum cost is " << cost << "\n";
+
+    //part 2
+    file.clear();
+    file.seekg(0);
+
+    string barcode = "";
+    while (getline(file, line))
+        barcode += line;
+    cost = min_pattern(barcode);
+
+    cout << "The minimum cost is " << cost << "\n\n";
 }
