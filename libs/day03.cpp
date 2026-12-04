@@ -33,7 +33,6 @@ unsigned long long count_rotated_squares(const vector<bitset<MAX_SIZE>>& grid, c
 }
 
 void day03() {
-
     cout << "Day 3:\n";
 
     vector<bitset<MAX_SIZE>> grid(MAX_SIZE);
