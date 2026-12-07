@@ -69,7 +69,7 @@ string apply_function(string display, const string button) {
 
 void button_permutations(string display, map<string, int>& min_depth, const vector<string> buttons, const int depth = 0, const int max_depth = MAX_BUTTONS) {
     if (depth > max_depth) return;
-    if (min_depth.count(display) && min_depth.find(display)->second <= depth) return;
+    if (auto it = min_depth.find(display); it != min_depth.end() && it->second <= depth) return;
 
     min_depth[display] = depth;
 
@@ -114,13 +114,12 @@ void day05() {
     button_permutations("0", min_depth, buttons, 0, 15);
 
     sum = 0;
-    for (auto kv: min_depth)
-        sum += stoull(kv.first);
-
     int max_depth = -1;
-    for (auto kv: min_depth)
+    for (auto kv: min_depth) {
+        sum += stoull(kv.first);
         if (kv.second > max_depth)
             max_depth = kv.second;
+    }
 
     cout << "There sum of possible values is " << sum << " - max buttons: " << max_depth << "\n\n";
 }
