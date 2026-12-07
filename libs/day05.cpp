@@ -3,15 +3,16 @@
 #include <string>
 #include <vector>
 #include <regex>
-#include <set>
+#include <map>
 #include <stdexcept>
 
 #define MAX_BUTTONS 3
+#define MAX_DISPLAY 4
 
 using namespace std;
 
 string apply_function(string display, const string button) {
-    string new_display = "";
+    string new_display = "", old_display = display;
     const int len = button.length();
     int val;
 
@@ -60,17 +61,22 @@ string apply_function(string display, const string button) {
             break;
     }
 
+    if (display.length() > MAX_DISPLAY)
+        display = old_display;
+
     return display;
 }
 
-void button_permutations(string display, set<string>& possible_values, const vector<string> buttons, const int depth) {
-    if (depth > MAX_BUTTONS) return;
+void button_permutations(string display, map<string, int>& min_depth, const vector<string> buttons, const int depth = 0, const int max_depth = MAX_BUTTONS) {
+    if (depth > max_depth) return;
+    if (min_depth.count(display) && min_depth.find(display)->second <= depth) return;
 
-    possible_values.insert(display);
+    min_depth[display] = depth;
 
     for (auto btn: buttons) {
         string new_display = apply_function(display, btn);
-        button_permutations(new_display, possible_values, buttons, depth + 1);
+        if (new_display != display)
+            button_permutations(new_display, min_depth, buttons, depth + 1, max_depth);
     }
 }
 
@@ -93,12 +99,28 @@ void day05() {
     }
 
     // part 1
-    set<string> possible_values;
-    button_permutations("0", possible_values, buttons, 0);
+    map<string, int> min_depth;
+    button_permutations("0", min_depth, buttons);
 
     unsigned long long sum = 0;
-    for (auto val: possible_values)
-        sum += stoull(val);
+    for (auto kv: min_depth)
+        sum += stoull(kv.first);
 
     cout << "There sum of possible values is " << sum << "\n";
+
+    // part 2
+    min_depth.clear();
+
+    button_permutations("0", min_depth, buttons, 0, 15);
+
+    sum = 0;
+    for (auto kv: min_depth)
+        sum += stoull(kv.first);
+
+    int max_depth = -1;
+    for (auto kv: min_depth)
+        if (kv.second > max_depth)
+            max_depth = kv.second;
+
+    cout << "There sum of possible values is " << sum << " - max buttons: " << max_depth << "\n\n";
 }
